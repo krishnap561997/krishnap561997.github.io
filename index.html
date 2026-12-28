@@ -67,6 +67,8 @@ section>h2{font-size:1.9rem}
 @media (max-width:760px){.featured{grid-template-columns:1fr}}
 figure{margin:0;display:grid;gap:8px;align-content:start}
 .clip{position:relative}
+.clip.wide button{position:static;margin-top:8px}
+.clip.wide video{aspect-ratio:1320/552;background:#fff}
 .clip button{position:absolute;right:8px;bottom:8px;font:500 .8rem/1 var(--display);padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);cursor:pointer}
 .clip button:hover{border-color:var(--accent);color:var(--accent)}
 .clip button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
@@ -111,8 +113,8 @@ footer{padding-block:32px;border-top:1px solid var(--line);font:400 .8rem var(--
 <header class="hero" id="top">
   <span class="label">Postdoctoral Researcher · Mechanical Engineering · University of Florida</span>
   <h1>Krishnaprasad K.A.</h1>
-  <p class="lead">I build fast, physics-based models that match full simulations at about 100× lower cost.</p>
-  <p class="col">My reduced-order solver for thin liquid films reproduces interface-resolved simulations at a small fraction of their cost, and I am using machine learning to extend its range. In my PhD, I developed a statistical method that predicts how aerosols spread in turbulent indoor air, and how certain those predictions are.</p>
+  <p class="lead">I build fast, physics-based models that closely track full simulations at about 100× lower cost.</p>
+  <p class="col">My reduced-order solver for thin liquid films runs at a small fraction of the cost of interface-resolved simulations, and I use machine learning to keep it close to them where theory alone falls short. In my PhD, I developed a statistical method that predicts how aerosols spread in turbulent indoor air, and how certain those predictions are.</p>
   <dl class="stats">
     <div><dt>lower cost than direct numerical simulation, for thin-film flows</dt><dd>~100×</dd></div>
     <div><dt>source–receiver pairs analyzed for indoor aerosol dispersal</dt><dd>~25 million</dd></div>
@@ -134,8 +136,8 @@ footer{padding-block:32px;border-top:1px solid var(--line);font:400 .8rem var(--
     <h3>Thin-film instabilities</h3>
     <p>Most of the heat transfer in microchannel flow boiling comes from evaporation of the thin liquid film between the vapor and the wall, so predicting how that film behaves is central to predicting performance. I lead this work, which combines:</p>
     <ul>
-      <li><strong>Reduced-order solver:</strong> built on analytical formulations, it matches DNS accuracy at about 100× lower cost.</li>
-      <li><strong>Machine-learned closures:</strong> an interpretable framework, in development, that estimates the solver's closure terms to extend its accuracy across the parameter space.</li>
+      <li><strong>Reduced-order solver:</strong> built on analytical formulations, it runs at about 100× lower cost than DNS.</li>
+      <li><strong>Machine-learned closures:</strong> an interpretable framework, in development, that corrects the solver's closure terms where the analytical ones lose accuracy, such as steep waves at higher Reynolds numbers.</li>
       <li><strong>Interface-resolved DNS:</strong> Basilisk simulations that capture the nonlinear growth of interfacial instabilities and provide the reference data.</li>
     </ul>
     <p class="papers"><strong>Paper:</strong> <a href="#in-preparation">machine-learning augmented reduced model for thin films</a>, in preparation.</p>
@@ -147,6 +149,10 @@ footer{padding-block:32px;border-top:1px solid var(--line);font:400 .8rem var(--
     <p>I am the technical lead of the computational modeling team. I also advise students on theory and simulations of heterogeneous nucleate boiling and elongated bubble flow.</p>
   </div>
   </div>
+  <figure>
+    <div class="clip wide"><video src="assets/thin-film.mp4" poster="assets/thin-film.jpg" width="1320" height="552" controls muted loop playsinline preload="none" aria-label="Thin-film waves: reduced-order models compared with DNS"></video></div>
+    <figcaption>Film thickness along the flow at Re 120. Top: a standard long-wave model (gray) flattens the wave crests of the DNS (navy). Bottom: with a machine-learned closure (green), the reduced model stays close to them.</figcaption>
+  </figure>
 </section>
 
 <section aria-labelledby="phd-h">
